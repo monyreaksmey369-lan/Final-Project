@@ -1,0 +1,155 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+[RequireComponent(typeof(NavMeshAgent))]
+public class MonsterTracker : MonoBehaviour
+{
+    [Header("Target & Range")]
+    public Transform player;
+    public string playerTag = "Player";
+    public float detectionRange = 20f;
+    public float stoppingDistance = 1.5f;
+
+    [Header("Roaming")]
+    public Transform roamCenter;
+    public float roamRadius = 12f;
+    public float roamWaitTime = 2f;
+    public float roamSpeed = 2.5f;
+
+    [Header("Chasing")]
+    public float chaseSpeed = 5f;
+
+    [Header("Optional Animator")]
+    public Animator animator;
+    public string speedParameter = "Speed";
+
+    private NavMeshAgent agent;
+    private Vector3 originPoint;
+    private float waitTimer;
+    private bool hasRoamDestination;
+
+    private void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        agent.updateRotation = true;
+        originPoint = roamCenter != null ? roamCenter.position : transform.position;
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+    }
+
+    private void Start()
+    {
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindGameObjectWithTag(playerTag);
+            if (foundPlayer != null)
+            {
+                player = foundPlayer.transform;
+            }
+        }
+
+        PickNewRoamDestination();
+    }
+
+    private void Update()
+    {
+        if (agent == null || !agent.isOnNavMesh)
+        {
+            UpdateAnimatorSpeed(0f);
+            return;
+        }
+
+        bool playerInRange = false;
+        float distanceToPlayer = Mathf.Infinity;
+
+        if (player != null)
+        {
+            distanceToPlayer = Vector3.Distance(transform.position, player.position);
+            playerInRange = distanceToPlayer <= detectionRange;
+        }
+
+        if (playerInRange)
+        {
+            ChasePlayer(distanceToPlayer);
+        }
+        else
+        {
+            Roam();
+        }
+
+        UpdateAnimatorSpeed(agent.velocity.magnitude);
+    }
+
+    private void ChasePlayer(float distanceToPlayer)
+    {
+        hasRoamDestination = false;
+        waitTimer = 0f;
+        agent.speed = chaseSpeed;
+        agent.stoppingDistance = stoppingDistance;
+
+        if (distanceToPlayer > stoppingDistance)
+        {
+            agent.isStopped = false;
+            agent.SetDestination(player.position);
+        }
+        else
+        {
+            agent.isStopped = true;
+        }
+    }
+
+    private void Roam()
+    {
+        agent.speed = roamSpeed;
+        agent.stoppingDistance = 1.0f;
+        agent.isStopped = false;
+
+        if (!hasRoamDestination)
+        {
+            PickNewRoamDestination();
+            return;
+        }
+
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        {
+            waitTimer += Time.deltaTime;
+            if (waitTimer >= roamWaitTime)
+            {
+                waitTimer = 0f;
+                PickNewRoamDestination();
+            }
+        }
+    }
+
+    private void PickNewRoamDestination()
+    {
+        Vector3 center = roamCenter != null ? roamCenter.position : originPoint;
+
+        for (int i = 0; i < 15; i++)
+        {
+            Vector3 randomOffset = Random.insideUnitSphere * roamRadius;
+            randomOffset.y = 0f;
+            Vector3 candidate = center + randomOffset;
+
+            if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
+            {
+                agent.SetDestination(hit.position);
+                hasRoamDestination = true;
+                return;
+            }
+        }
+
+        hasRoamDestination = false;
+    }
+
+    private void UpdateAnimatorSpeed(float speed)
+    {
+        if (animator != null && !string.IsNullOrEmpty(speedParameter))
+        {
+            animator.SetFloat(speedParameter, speed);
+        }
+    }
+}
