@@ -224,7 +224,7 @@ This project was managed using agile practices:
 | GitHub Repository | https://github.com/YOUR-USERNAME/the-forgotten-asylum-1989 |
 | Playable Build (.exe) | [Google Drive link] |
 | Demo Video | [YouTube / Drive link] |
-| Presentation Slides (PDF) | [Link] |
+| Presentation Slides  | https://canva.link/hitqv52ppqs844p |
 | Jira Board | https://vundevit705.atlassian.net/jira/software/projects/KAN/boards/2?filter=&groupBy=none&atlOrigin=eyJpIjoiYzQwNTg4NTAwY2EzNDFkMTg1ZjM3NTU0OTc1NDE1MDQiLCJwIjoiaiJ9 |
 
 ---
