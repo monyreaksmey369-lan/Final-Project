@@ -159,6 +159,11 @@ If you only want to play the game without Unity:
     │   ├── Models/
     │   ├── Prefabs/
     │   └── Textures/
+    ├──GhostCharacter_Free       # Ghost follow
+    |   ├── Scripts/
+    |   ├── Scense/
+    |   ├── Prefabs/
+    |   └── ...
     └── Settings/                 # URP pipeline settings
 
 ---
