@@ -2,10 +2,11 @@
 
 > A first-person psychological horror game built with Unity 3D — explore an abandoned asylum, collect clues, solve puzzles, and survive the monster that patrols its halls.
 
-**Genre:** Horror / Survival / Exploration
-**Engine:** Unity 6.3 LTS (URP)
-**Platform:** Windows PC
-**Team:** Group 08
+
+![Genre](https://img.shields.io/badge/Genre-Horror%20%2F%20Survival%20%2F%20Exploration-darkred)
+![Engine](https://img.shields.io/badge/Engine-Unity%206-black)
+![Platform](https://img.shields.io/badge/Platform-Windows%20PC-blue)
+![Team](https://img.shields.io/badge/Team-Group%2008-green)
 
 ---
 
