@@ -1,4 +1,4 @@
-# The Forgotten Asylum: 1989
+# The Forgotten Hospital: 1989
 
 > A first-person psychological horror game built with Unity 3D — explore an abandoned asylum, collect clues, solve puzzles, and survive the monster that patrols its halls.
 
