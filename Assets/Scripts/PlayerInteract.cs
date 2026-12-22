@@ -6,11 +6,16 @@ public class PlayerInteract : MonoBehaviour
 {
     public float interactDistance = 3f;
     public Camera cam;
-    public TextMeshProUGUI promptText;   // drag UI text here
+    public TextMeshProUGUI promptText;     // "Press E" text
+    public TextMeshProUGUI keyCounterText; // "Keys: 0/5" text
+    public int totalKeys = 5;              // how many keys in the game
 
-    private List<int> keys = new List<int>();   // keys player owns
+    private List<int> keys = new List<int>();
 
     public bool HasKey(int id) => keys.Contains(id);
+    public int KeyCount => keys.Count;
+
+    void Start() => UpdateKeyUI();
 
     void Update()
     {
@@ -22,7 +27,6 @@ public class PlayerInteract : MonoBehaviour
             Interactable item = hit.collider.GetComponent<Interactable>();
             Door door = hit.collider.GetComponent<Door>();
 
-            // ---- SHOW PROMPT WHEN LOOKING ----
             if (item != null)
                 ShowPrompt("Press E to pick up " + item.itemName);
             else if (door != null)
@@ -30,13 +34,12 @@ public class PlayerInteract : MonoBehaviour
             else
                 ShowPrompt("");
 
-            // ---- PRESS E ----
             if (Input.GetKeyDown(KeyCode.E))
             {
                 if (item != null)
                 {
                     keys.Add(item.keyID);
-                    Debug.Log("Picked up: " + item.itemName);
+                    UpdateKeyUI();   // ← update counter
                     hit.collider.gameObject.SetActive(false);
                     ShowPrompt("");
                 }
@@ -47,15 +50,17 @@ public class PlayerInteract : MonoBehaviour
                 }
             }
         }
-        else
-        {
-            ShowPrompt("");
-        }
+        else ShowPrompt("");
     }
 
     void ShowPrompt(string text)
     {
-        if (promptText != null)
-            promptText.text = text;
+        if (promptText != null) promptText.text = text;
+    }
+
+    void UpdateKeyUI()
+    {
+        if (keyCounterText != null)
+            keyCounterText.text = "Keys: " + keys.Count + "/" + totalKeys;
     }
 }
