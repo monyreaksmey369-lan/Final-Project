@@ -7,17 +7,18 @@ public class MonsterTracker : MonoBehaviour
     [Header("Target & Range")]
     public Transform player;
     public string playerTag = "Player";
-    public float detectionRange = 20f;
+    public float detectionRange = 10f;
     public float stoppingDistance = 1.5f;
+    public float loseTargetWaitTime = 2f;
 
     [Header("Roaming")]
     public Transform roamCenter;
-    public float roamRadius = 12f;
-    public float roamWaitTime = 2f;
+    public float roamRadius = 20f;
+    public float roamWaitTime = 1f;
     public float roamSpeed = 2.5f;
 
     [Header("Chasing")]
-    public float chaseSpeed = 5f;
+    public float chaseSpeed = 3f;
 
     [Header("Optional Animator")]
     public Animator animator;
@@ -26,6 +27,8 @@ public class MonsterTracker : MonoBehaviour
     private NavMeshAgent agent;
     private Vector3 originPoint;
     private float waitTimer;
+    private float loseTargetTimer;
+    private bool wasChasing;
     private bool hasRoamDestination;
 
     private void Awake()
@@ -73,7 +76,24 @@ public class MonsterTracker : MonoBehaviour
 
         if (playerInRange)
         {
+            wasChasing = true;
+            loseTargetTimer = 0f;
             ChasePlayer(distanceToPlayer);
+        }
+        else if (wasChasing)
+        {
+            agent.isStopped = true;
+            loseTargetTimer += Time.deltaTime;
+
+            if (loseTargetTimer >= loseTargetWaitTime)
+            {
+                wasChasing = false;
+                loseTargetTimer = 0f;
+                waitTimer = 0f;
+                hasRoamDestination = false;
+                agent.isStopped = false;
+                Roam();
+            }
         }
         else
         {
