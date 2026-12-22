@@ -1,37 +1,61 @@
 using UnityEngine;
+using System.Collections.Generic;
+using TMPro;
 
 public class PlayerInteract : MonoBehaviour
 {
     public float interactDistance = 3f;
     public Camera cam;
-    public bool hasKey = false;
+    public TextMeshProUGUI promptText;   // drag UI text here
+
+    private List<int> keys = new List<int>();   // keys player owns
+
+    public bool HasKey(int id) => keys.Contains(id);
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-            RaycastHit hit;
+        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+        RaycastHit hit;
 
-            if (Physics.Raycast(ray, out hit, interactDistance))
+        if (Physics.Raycast(ray, out hit, interactDistance))
+        {
+            Interactable item = hit.collider.GetComponent<Interactable>();
+            Door door = hit.collider.GetComponent<Door>();
+
+            // ---- SHOW PROMPT WHEN LOOKING ----
+            if (item != null)
+                ShowPrompt("Press E to pick up " + item.itemName);
+            else if (door != null)
+                ShowPrompt("Press E to open");
+            else
+                ShowPrompt("");
+
+            // ---- PRESS E ----
+            if (Input.GetKeyDown(KeyCode.E))
             {
-                // 1. Try to pick up a key
-                Interactable item = hit.collider.GetComponent<Interactable>();
                 if (item != null)
                 {
+                    keys.Add(item.keyID);
                     Debug.Log("Picked up: " + item.itemName);
-                    hasKey = true;
                     hit.collider.gameObject.SetActive(false);
-                    return;
+                    ShowPrompt("");
                 }
-
-                // 2. Try to open a door
-                Door door = hit.collider.GetComponent<Door>();
-                if (door != null)
+                else if (door != null)
                 {
-                    door.TryOpen(this);
+                    string message = door.TryOpen(this);
+                    Debug.Log(message);
                 }
             }
         }
+        else
+        {
+            ShowPrompt("");
+        }
+    }
+
+    void ShowPrompt(string text)
+    {
+        if (promptText != null)
+            promptText.text = text;
     }
 }
