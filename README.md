@@ -9,7 +9,7 @@
 
 ---
 
-## Table of Contents
+##  📖 Table of Contents
 
 - About the Game
 - Game Goal
@@ -27,7 +27,7 @@
 
 ---
 
-## About the Game
+## 🎮 About the Game
 
 **The Forgotten Asylum: 1989** is a single-player, first-person psychological horror game set in the year 1989. A person has mysteriously disappeared near an old, long-abandoned asylum. You play as an investigator who arrives at an abandoned park and discovers a hidden path leading to the asylum.
 
@@ -37,7 +37,7 @@ The game features a VHS-inspired 1980s visual style, dark environments, flickeri
 
 ---
 
-## Game Goal
+##  🎯 Game Goal
 
 Explore the asylum and **discover the truth about the missing person**:
 
@@ -50,7 +50,7 @@ Explore the asylum and **discover the truth about the missing person**:
 
 ---
 
-## Rules (Win & Lose)
+## 📜 Rules (Win & Lose)
 
 | Condition | Description |
 |---|---|
@@ -59,7 +59,7 @@ Explore the asylum and **discover the truth about the missing person**:
 
 ---
 
-## Controls
+## 🕹️ Controls
 
 | Key | Action |
 |---|---|
@@ -75,7 +75,7 @@ Explore the asylum and **discover the truth about the missing person**:
 
 ---
 
-## Unity Version & Requirements
+## 🛠️ Unity Version & Requirements
 
 | Component | Requirement |
 |---|---|
@@ -87,7 +87,7 @@ Explore the asylum and **discover the truth about the missing person**:
 
 ---
 
-## Setup Instructions
+## ⚙️ Setup Instructions
 
 ### 1. Clone the repository
 
@@ -139,7 +139,7 @@ If you only want to play the game without Unity:
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
     Assets/
     ├── Scenes/
@@ -162,7 +162,7 @@ If you only want to play the game without Unity:
 
 ---
 
-## Team Members & Contributions
+## 👥 Team Members & Contributions
 
 **Group 08 — Three-member development team**
 
@@ -176,7 +176,7 @@ All members contributed to game design decisions, story development, and the fin
 
 ---
 
-## Asset Credits
+## 🎨 Asset Credits
 
 | Asset | Source | License |
 |---|---|---|
@@ -189,7 +189,7 @@ All third-party assets used in this project are free or legally licensed for aca
 
 ---
 
-## Development Process
+## 📋 Development Process
 
 This project was managed using agile practices:
 
@@ -211,7 +211,7 @@ This project was managed using agile practices:
 
 ---
 
-## Submission Links
+## 🔗 Submission Links
 
 | Deliverable | Link |
 |---|---|
@@ -223,7 +223,7 @@ This project was managed using agile practices:
 
 ---
 
-## Future Improvements
+## 🚀 Future Improvements
 
 - More asylum rooms (expand from 8 to all 24 rooms in the asset pack)
 - Additional puzzles (keypad codes, item placement)
@@ -235,7 +235,7 @@ This project was managed using agile practices:
 
 ---
 
-## License
+## 📄License
 
 This project was created for academic purposes as part of the Game Development course at CADT (Cambodia Academy of Digital Technology), lectured by Dr. VA Hongly. Not for commercial use.
 
