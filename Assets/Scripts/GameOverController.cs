@@ -16,6 +16,7 @@ public class GameOverController : MonoBehaviour
     [SerializeField] private int startMenuBuildIndex = 0;
 
     private bool isGameOver;
+    public bool IsGameOver => isGameOver;
 
     private void Awake()
     {
