@@ -12,6 +12,8 @@ public class Door : MonoBehaviour
     private bool isOpen;
     private AudioSource audioSource;
 
+    public bool IsOpen => isOpen;
+
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
@@ -24,6 +26,7 @@ public class Door : MonoBehaviour
         if (isLocked && !player.HasKey(requiredKeyID))
         {
             PlaySound(lockedSound);
+            FullSoundGhostTestController.BroadcastSound(transform.position, 0.45f);
             return "Locked. You need a key.";
         }
 
@@ -37,6 +40,7 @@ public class Door : MonoBehaviour
         if (doorCollider != null)
             doorCollider.enabled = false;
 
+        FullSoundGhostTestController.BroadcastSound(transform.position, 0.6f);
         return "Door opened!";
     }
 

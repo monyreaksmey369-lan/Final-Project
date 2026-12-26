@@ -19,18 +19,28 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
-        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+        Camera activeCamera = cam != null ? cam : Camera.main;
+        if (activeCamera == null)
+        {
+            ShowPrompt("");
+            return;
+        }
+
+        Ray ray = new Ray(activeCamera.transform.position, activeCamera.transform.forward);
         RaycastHit hit;
 
         if (Physics.Raycast(ray, out hit, interactDistance))
         {
-            Interactable item = hit.collider.GetComponent<Interactable>();
-            Door door = hit.collider.GetComponent<Door>();
+            Interactable item = hit.collider.GetComponentInParent<Interactable>();
+            Door door = hit.collider.GetComponentInParent<Door>();
+            DoorInteract freeDoor = hit.collider.GetComponentInParent<DoorInteract>();
 
             if (item != null)
                 ShowPrompt("Press E to pick up " + item.itemName);
+            else if (freeDoor != null)
+                ShowPrompt(freeDoor.IsOpen() ? "Press E to close" : "Press E to open");
             else if (door != null)
-                ShowPrompt("Press E to open");
+                ShowPrompt(door.IsOpen ? "Door opened" : "Press E to open");
             else
                 ShowPrompt("");
 
@@ -40,8 +50,12 @@ public class PlayerInteract : MonoBehaviour
                 {
                     keys.Add(item.keyID);
                     UpdateKeyUI();   // ← update counter
-                    hit.collider.gameObject.SetActive(false);
+                    item.gameObject.SetActive(false);
                     ShowPrompt("");
+                }
+                else if (freeDoor != null)
+                {
+                    freeDoor.ToggleDoor();
                 }
                 else if (door != null)
                 {

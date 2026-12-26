@@ -55,6 +55,8 @@ public class DoorInteract : MonoBehaviour
             if (closeSound != null)
                 audioSource.PlayOneShot(closeSound);
         }
+
+        FullSoundGhostTestController.BroadcastSound(transform.position, 0.6f);
     }
 
     public bool IsOpen()

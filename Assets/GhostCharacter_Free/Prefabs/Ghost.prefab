@@ -79,6 +79,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 4524755726158905661}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46f311046d2104da8b56be3d0a49a119,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8874305217460124581}
   m_SourcePrefab: {fileID: 100100000, guid: 46f311046d2104da8b56be3d0a49a119, type: 3}
 --- !u!1 &19588385245968726 stripped
 GameObject:
@@ -143,11 +147,63 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f57bdc949fce340f8968c5bc86276031, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MeshR:
   - {fileID: 839705036205447455}
   Speed: 4
+--- !u!114 &8874305217460124581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19588385245968726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e2f3798721e30c41b6f435a7b634da3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  currentState: 0
+  player: {fileID: 0}
+  idleWindLoop: {fileID: 8300000, guid: 7bbcc2d84b84c29448c83429a6bbb43a, type: 3}
+  ghostMoanClips:
+  - {fileID: 8300000, guid: 893d29002ce060c4ba440f8a48bcee85, type: 3}
+  - {fileID: 8300000, guid: d49b7d6242a87224eb2e44e0ed81bd75, type: 3}
+  - {fileID: 8300000, guid: 3aa9dcbc67b8e604f829a372af3ae3ab, type: 3}
+  screamScareClips:
+  - {fileID: 8300000, guid: 3aa9dcbc67b8e604f829a372af3ae3ab, type: 3}
+  - {fileID: 8300000, guid: d49b7d6242a87224eb2e44e0ed81bd75, type: 3}
+  whisperClip: {fileID: 8300000, guid: 4509f37b7f0bcf9498e9656f7d380e69, type: 3}
+  fallbackGhostClip: {fileID: 8300000, guid: 3aa9dcbc67b8e604f829a372af3ae3ab, type: 3}
+  minRandomSoundDelay: 4
+  maxRandomSoundDelay: 10
+  patrolPoints: []
+  patrolSpeed: 2
+  investigateSpeed: 2.8
+  chaseSpeed: 4.5
+  turnSpeed: 5
+  arriveDistance: 0.7
+  hearingRadius: 15
+  sightRadius: 9
+  scareDistance: 2.6
+  investigateDuration: 5.5
+  scareCooldown: 8
+  maxHearingDistance: 22
+  minPitch: 0.78
+  maxPitch: 1.22
+  ghostRenderers: []
+  soundWaveRings: []
+  glowColor: {r: 0.13, g: 0.83, b: 0.93, a: 1}
+  minEmission: 0.5
+  maxEmission: 3.5
+  hoverAmplitude: 0.16
+  hoverSpeed: 1.7
+  ringExpandAmount: 0.65
+  audioSensitivity: 10
+  flickerLights: []
+  flickerRadius: 12
+  fadeGhostWhenFar: 0
 --- !u!137 &839705036205447455 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 514471462265150744, guid: 46f311046d2104da8b56be3d0a49a119,
