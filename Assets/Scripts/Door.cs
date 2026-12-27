@@ -3,6 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class Door : MonoBehaviour
 {
+    [Tooltip("Only a key with the same Key ID can unlock this door. Door A = 1, Door B = 2, Door C = 3.")]
     public int requiredKeyID = 1;
     public string doorName = "Storage Door";
     public bool isLocked = true;
