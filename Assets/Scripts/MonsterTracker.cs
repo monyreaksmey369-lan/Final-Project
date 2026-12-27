@@ -13,9 +13,10 @@ public class MonsterTracker : MonoBehaviour
 
     [Header("Roaming")]
     public Transform roamCenter;
-    public float roamRadius = 20f;
+    public float roamRadius = 50f;
     public float roamWaitTime = 1f;
     public float roamSpeed = 2.5f;
+    public float minRoamDistance = 10f;
 
     [Header("Chasing")]
     public float chaseSpeed = 3f;
@@ -133,7 +134,9 @@ public class MonsterTracker : MonoBehaviour
             return;
         }
 
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        if (agent.pathPending) return;
+
+        if (agent.remainingDistance <= agent.stoppingDistance)
         {
             waitTimer += Time.deltaTime;
             if (waitTimer >= roamWaitTime)
@@ -148,23 +151,28 @@ public class MonsterTracker : MonoBehaviour
     {
         Vector3 center = roamCenter != null ? roamCenter.position : originPoint;
 
-        for (int i = 0; i < 15; i++)
+        for (int i = 0; i < 20; i++)
         {
-            Vector3 randomOffset = Random.insideUnitSphere * roamRadius;
-            randomOffset.y = 0f;
-            Vector3 candidate = center + randomOffset;
+            Vector2 circle = Random.insideUnitCircle * roamRadius;
+            Vector3 candidate = center + new Vector3(circle.x, 0f, circle.y);
 
-            if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 5.0f, NavMesh.AllAreas))
             {
-                agent.SetDestination(hit.position);
-                hasRoamDestination = true;
-                return;
+                if (Vector3.Distance(transform.position, hit.position) < minRoamDistance)
+                    continue;
+
+                NavMeshPath path = new NavMeshPath();
+                if (agent.CalculatePath(hit.position, path) && path.status == NavMeshPathStatus.PathComplete)
+                {
+                    agent.SetDestination(hit.position);
+                    hasRoamDestination = true;
+                    return;
+                }
             }
         }
 
         hasRoamDestination = false;
     }
-
     private void UpdateAnimatorSpeed(float speed)
     {
         if (animator != null && !string.IsNullOrEmpty(speedParameter))
