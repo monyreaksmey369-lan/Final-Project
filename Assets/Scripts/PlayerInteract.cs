@@ -6,34 +6,36 @@ public class PlayerInteract : MonoBehaviour
 {
     public float interactDistance = 3f;
     public Camera cam;
-    public TextMeshProUGUI promptText;     // "Press E" text
-    public TextMeshProUGUI keyCounterText; // "Keys: 0/5" text
-    public int totalKeys = 5;              // how many keys in the game
+    public TextMeshProUGUI promptText;
+    public TextMeshProUGUI keyCounterText;
+    public int totalKeys = 5;
 
-    private List<int> keys = new List<int>();
+    private readonly List<int> keys = new List<int>();
+    private Highlightable currentHighlight;
 
     public bool HasKey(int id) => keys.Contains(id);
     public int KeyCount => keys.Count;
 
-    void Start() => UpdateKeyUI();
+    private void Start() => UpdateKeyUI();
 
-    void Update()
+    private void Update()
     {
         Camera activeCamera = cam != null ? cam : Camera.main;
         if (activeCamera == null)
         {
+            SetHighlight(null);
             ShowPrompt("");
             return;
         }
 
         Ray ray = new Ray(activeCamera.transform.position, activeCamera.transform.forward);
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, interactDistance))
+        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             Interactable item = hit.collider.GetComponentInParent<Interactable>();
             Door door = hit.collider.GetComponentInParent<Door>();
             DoorInteract freeDoor = hit.collider.GetComponentInParent<DoorInteract>();
+
+            SetHighlight(hit.collider.GetComponentInParent<Highlightable>());
 
             if (item != null)
                 ShowPrompt("Press E to pick up " + item.itemName);
@@ -49,7 +51,7 @@ public class PlayerInteract : MonoBehaviour
                 if (item != null)
                 {
                     keys.Add(item.keyID);
-                    UpdateKeyUI();   // ← update counter
+                    UpdateKeyUI();
                     item.gameObject.SetActive(false);
                     ShowPrompt("");
                 }
@@ -64,15 +66,27 @@ public class PlayerInteract : MonoBehaviour
                 }
             }
         }
-        else ShowPrompt("");
+        else
+        {
+            SetHighlight(null);
+            ShowPrompt("");
+        }
     }
 
-    void ShowPrompt(string text)
+    private void SetHighlight(Highlightable highlightable)
+    {
+        if (highlightable == currentHighlight) return;
+        if (currentHighlight != null) currentHighlight.SetLookedAt(false);
+        currentHighlight = highlightable;
+        if (currentHighlight != null) currentHighlight.SetLookedAt(true);
+    }
+
+    private void ShowPrompt(string text)
     {
         if (promptText != null) promptText.text = text;
     }
 
-    void UpdateKeyUI()
+    private void UpdateKeyUI()
     {
         if (keyCounterText != null)
             keyCounterText.text = "Keys: " + keys.Count + "/" + totalKeys;

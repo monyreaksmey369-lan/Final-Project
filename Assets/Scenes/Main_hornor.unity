@@ -9248,125 +9248,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &1258258729 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8604365320452928840, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-  m_PrefabInstance: {fileID: 8606311150561899606}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1258258734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1258258729}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02d9d38b307aba849bf69d320f1e7bdd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
-  requiredKeyID: 3
-  doorName: Storage Door
-  isLocked: 1
-  openSound: {fileID: 0}
-  lockedSound: {fileID: 0}
---- !u!82 &1258258735
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1258258729}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &1259541270
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10465,41 +10346,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e2f3798721e30c41b6f435a7b634da3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullSoundGhostController
-  currentState: 0
-  player: {fileID: 0}
-  idleWindLoop: {fileID: 8300000, guid: 893d29002ce060c4ba440f8a48bcee85, type: 3}
-  ghostMoanClips: []
-  screamScareClips: []
-  whisperClip: {fileID: 8300000, guid: 4509f37b7f0bcf9498e9656f7d380e69, type: 3}
-  fallbackGhostClip: {fileID: 8300000, guid: 7bbcc2d84b84c29448c83429a6bbb43a, type: 3}
-  minRandomSoundDelay: 4
-  maxRandomSoundDelay: 10
-  patrolPoints: []
-  patrolSpeed: 2
-  investigateSpeed: 2.8
-  chaseSpeed: 4.5
-  turnSpeed: 5
-  arriveDistance: 0.7
-  hearingRadius: 15
-  sightRadius: 9
-  scareDistance: 2.6
-  investigateDuration: 5.5
-  scareCooldown: 8
-  maxHearingDistance: 22
-  minPitch: 0.78
-  maxPitch: 1.22
-  ghostRenderers: []
-  soundWaveRings: []
-  glowColor: {r: 0.13, g: 0.83, b: 0.93, a: 1}
-  minEmission: 0.5
-  maxEmission: 3.5
-  hoverAmplitude: 0.16
-  hoverSpeed: 1.7
-  ringExpandAmount: 0.65
-  audioSensitivity: 10
-  flickerLights: []
-  flickerRadius: 12
-  fadeGhostWhenFar: 0
 --- !u!82 &1443329113
 AudioSource:
   m_ObjectHideFlags: 0
@@ -14688,7 +14534,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 126
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -15965,11 +15811,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asylum
       objectReference: {fileID: 0}
+    - target: {fileID: 8605282417630416066, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+      propertyPath: m_Name
+      value: q
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8604530273138394438, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
     - {fileID: 8605194746954693558, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
     - {fileID: 8604547294146820886, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+    - {fileID: 8604723204727784050, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+    - {fileID: 8604365320452928840, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8602318167981392520, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
@@ -16128,12 +15980,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8604975208023371010, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 354509960}
-    - targetCorrespondingSourceObject: {fileID: 8604365320452928840, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1258258734}
-    - targetCorrespondingSourceObject: {fileID: 8604365320452928840, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1258258735}
     - targetCorrespondingSourceObject: {fileID: 8604723073366204084, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1155463515}
@@ -17109,15 +16955,12 @@ SceneRoots:
   - {fileID: 1715723631}
   - {fileID: 1769270521}
   - {fileID: 1526714855}
-<<<<<<< HEAD
   - {fileID: 2134180820}
   - {fileID: 1509026057}
   - {fileID: 1403697951}
-=======
   - {fileID: 510576723}
   - {fileID: 1957167425}
   - {fileID: 771700035}
   - {fileID: 1020858245}
   - {fileID: 1642527794}
   - {fileID: 645866903}
->>>>>>> ee6ec6d2e3c43f5fbf157af67b9547ec391c761c
