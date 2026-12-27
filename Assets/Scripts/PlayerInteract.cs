@@ -20,6 +20,13 @@ public class PlayerInteract : MonoBehaviour
 
     private void Update()
     {
+        if (NoteUI.IsReading || NoteUI.WasClosedThisFrame)
+        {
+            SetHighlight(null);
+            ShowPrompt("");
+            return;
+        }
+
         Camera activeCamera = cam != null ? cam : Camera.main;
         if (activeCamera == null)
         {
@@ -31,13 +38,16 @@ public class PlayerInteract : MonoBehaviour
         Ray ray = new Ray(activeCamera.transform.position, activeCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
+            ReadableNote note = hit.collider.GetComponentInParent<ReadableNote>();
             Interactable item = hit.collider.GetComponentInParent<Interactable>();
             Door door = hit.collider.GetComponentInParent<Door>();
             DoorInteract freeDoor = hit.collider.GetComponentInParent<DoorInteract>();
 
             SetHighlight(hit.collider.GetComponentInParent<Highlightable>());
 
-            if (item != null)
+            if (note != null)
+                ShowPrompt(note.GetPrompt());
+            else if (item != null)
                 ShowPrompt("Press E to pick up " + item.itemName);
             else if (freeDoor != null)
                 ShowPrompt(freeDoor.IsOpen() ? "Press E to close" : "Press E to open");
@@ -48,7 +58,11 @@ public class PlayerInteract : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.E))
             {
-                if (item != null)
+                if (note != null)
+                {
+                    note.Interact();
+                }
+                else if (item != null)
                 {
                     keys.Add(item.keyID);
                     UpdateKeyUI();
