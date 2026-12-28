@@ -24,6 +24,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (KeypadUI.IsOpen || KeypadUI.WasClosedThisFrame) return;
+
         float h = Input.GetAxis("Horizontal"); // A, D
         float v = Input.GetAxis("Vertical");   // W, S
         float speed = Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed;

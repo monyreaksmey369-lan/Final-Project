@@ -14,6 +14,8 @@ public class MouseLook : MonoBehaviour
 
     void Update()
     {
+        if (KeypadUI.IsOpen || KeypadUI.WasClosedThisFrame) return;
+
         // FIXED: mouseX reads "Mouse X", mouseY reads "Mouse Y"
         float mouseX = Input.GetAxis("Mouse X") * sensitivity * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * sensitivity * Time.deltaTime;

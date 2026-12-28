@@ -20,7 +20,7 @@ public class PlayerInteract : MonoBehaviour
 
     private void Update()
     {
-        if (NoteUI.IsReading || NoteUI.WasClosedThisFrame)
+        if (KeypadUI.IsOpen || KeypadUI.WasClosedThisFrame)
         {
             SetHighlight(null);
             ShowPrompt("");
@@ -38,15 +38,15 @@ public class PlayerInteract : MonoBehaviour
         Ray ray = new Ray(activeCamera.transform.position, activeCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
-            ReadableNote note = hit.collider.GetComponentInParent<ReadableNote>();
+            CodeLock codeLock = hit.collider.GetComponentInParent<CodeLock>();
             Interactable item = hit.collider.GetComponentInParent<Interactable>();
             Door door = hit.collider.GetComponentInParent<Door>();
             DoorInteract freeDoor = hit.collider.GetComponentInParent<DoorInteract>();
 
             SetHighlight(hit.collider.GetComponentInParent<Highlightable>());
 
-            if (note != null)
-                ShowPrompt(note.GetPrompt());
+            if (codeLock != null)
+                ShowPrompt(codeLock.GetPrompt());
             else if (item != null)
                 ShowPrompt("Press E to pick up " + item.itemName);
             else if (freeDoor != null)
@@ -56,13 +56,13 @@ public class PlayerInteract : MonoBehaviour
             else
                 ShowPrompt("");
 
-            if (note != null && (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0)))
+            if (Input.GetKeyDown(KeyCode.E))
             {
-                note.Interact();
-            }
-            else if (Input.GetKeyDown(KeyCode.E))
-            {
-                if (item != null)
+                if (codeLock != null)
+                {
+                    codeLock.Interact();
+                }
+                else if (item != null)
                 {
                     keys.Add(item.keyID);
                     UpdateKeyUI();
