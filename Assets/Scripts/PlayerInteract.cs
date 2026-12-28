@@ -56,13 +56,13 @@ public class PlayerInteract : MonoBehaviour
             else
                 ShowPrompt("");
 
-            if (Input.GetKeyDown(KeyCode.E))
+            if (note != null && (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0)))
             {
-                if (note != null)
-                {
-                    note.Interact();
-                }
-                else if (item != null)
+                note.Interact();
+            }
+            else if (Input.GetKeyDown(KeyCode.E))
+            {
+                if (item != null)
                 {
                     keys.Add(item.keyID);
                     UpdateKeyUI();

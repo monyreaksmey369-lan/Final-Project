@@ -5,7 +5,7 @@ using UnityEngine.Events;
 public class ReadableNote : MonoBehaviour
 {
     // The text shown when you're close enough to read
-    public const string Prompt = "Read Note [E]";
+    public const string Prompt = "Read Note [E / Click]";
 
     // Every note in the scene adds itself to this list
     private static readonly List<ReadableNote> allNotes = new List<ReadableNote>();
@@ -29,6 +29,13 @@ public class ReadableNote : MonoBehaviour
 
     public void Interact()
     {
+        if (NoteUI.IsReading) return;
+        if (NoteUI.Instance == null)
+        {
+            Debug.LogError($"Cannot open {name}: no NoteUI is active in the scene.", this);
+            return;
+        }
+
         NoteUI.Instance.Open(title, noteText, this);
         onRead?.Invoke();
     }

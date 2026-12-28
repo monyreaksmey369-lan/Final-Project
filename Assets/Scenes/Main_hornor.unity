@@ -5957,18 +5957,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 768301432}
-  m_LocalRotation: {x: 0.7010574, y: 0.09229593, z: -0.09229593, w: 0.7010574}
-  m_LocalPosition: {x: 0, y: 0, z: 0.58221734}
-  m_LocalScale: {x: 0.1844176, y: 0.2634518, z: 0.87815976}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1857282802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -0.000030517578, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 1, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -120}
+  m_SizeDelta: {x: -80, y: 500}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &768301434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6016,12 +6016,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 28
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -9529,6 +9529,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   itemName: door Key
   keyID: 3
+  destroyOnPickup: 1
+  autoAddColliderIfMissing: 1
+  pickupSound: {fileID: 0}
+  enableHoverAndSpin: 1
+  hoverAmplitude: 0.05
+  hoverSpeed: 2
+  spinSpeed: 36
+  enableBlingSparkle: 1
+  sparkleIntensity: 0.55
+  sparkleScaleMultiplier: 1
+  enableSoftLight: 1
 --- !u!114 &1204416438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12703,18 +12714,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1700149714}
-  m_LocalRotation: {x: 0.7010574, y: 0.09229593, z: -0.09229593, w: 0.7010574}
-  m_LocalPosition: {x: 0, y: 0, z: 0.58221734}
-  m_LocalScale: {x: 0.1844176, y: 0.2634518, z: 0.87815976}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1857282802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -0.000030517578, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 1, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -40}
+  m_SizeDelta: {x: -80, y: 60}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1700149716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12762,14 +12773,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -13222,7 +13233,6 @@ GameObject:
   - component: {fileID: 1738377077}
   - component: {fileID: 1738377080}
   - component: {fileID: 1738377081}
-  - component: {fileID: 1738377082}
   - component: {fileID: 1738377083}
   m_Layer: 0
   m_Name: player
@@ -13374,21 +13384,6 @@ MonoBehaviour:
   promptText: {fileID: 1390831379}
   keyCounterText: {fileID: 1466696326}
   totalKeys: 5
---- !u!114 &1738377082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1738377072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe56376fc6ad876479e7ccf969e0c8a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NoteUI
-  panel: {fileID: 0}
-  titleText: {fileID: 0}
-  bodyText: {fileID: 0}
 --- !u!114 &1738377083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13700,11 +13695,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5884281092721495828, guid: 7388f47210549794db2e131de1d0fb02, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.03193567
+      value: 0.826
       objectReference: {fileID: 0}
     - target: {fileID: 5884281092721495828, guid: 7388f47210549794db2e131de1d0fb02, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -24.513098
+      value: -0.544
       objectReference: {fileID: 0}
     - target: {fileID: 5884281092721495828, guid: 7388f47210549794db2e131de1d0fb02, type: 3}
       propertyPath: m_LocalRotation.w
@@ -14792,6 +14787,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   itemName: door Key
   keyID: 2
+  destroyOnPickup: 1
+  autoAddColliderIfMissing: 1
+  pickupSound: {fileID: 0}
+  enableHoverAndSpin: 1
+  hoverAmplitude: 0.05
+  hoverSpeed: 2
+  spinSpeed: 36
+  enableBlingSparkle: 1
+  sparkleIntensity: 0.55
+  sparkleScaleMultiplier: 1
+  enableSoftLight: 1
 --- !u!114 &1912875384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15214,6 +15220,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 04ae48206d5646c44a99cb799d328299, type: 3}
+--- !u!1001 &1968420039
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -21.001
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.469
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0117684025
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.017937692
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7048932
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7089889
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 92.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -262.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130255414, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -81.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792973992130741782, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
+      propertyPath: m_Name
+      value: Map1stFloor 1 (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5da0a5d440b2d794dba23fd345fc5ddd, type: 3}
 --- !u!1 &1972353648 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8604782087906643652, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -16713,6 +16776,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: q
       objectReference: {fileID: 0}
+    - target: {fileID: 8610418043763355188, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.006
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8604530273138394438, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
@@ -17863,3 +17930,4 @@ SceneRoots:
   - {fileID: 2134180820}
   - {fileID: 1403697951}
   - {fileID: 48416109}
+  - {fileID: 1968420039}
