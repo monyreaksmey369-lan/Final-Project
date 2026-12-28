@@ -13,16 +13,16 @@ public class Interactable : MonoBehaviour
     public AudioClip pickupSound;
 
     [Header("Hover & Spin")]
-    public bool enableHoverAndSpin = true;
+    public bool enableHoverAndSpin = false;
     public float hoverAmplitude = 0.05f;
     public float hoverSpeed = 2.0f;
     public float spinSpeed = 36f;
 
     [Header("Sparkle Bling (4-Point Stars + Streaks + Soft Halo)")]
-    public bool enableBlingSparkle = true;
+    public bool enableBlingSparkle = false;
     public float sparkleIntensity = 0.55f;
     public float sparkleScaleMultiplier = 1.0f;
-    public bool enableSoftLight = true;
+    public bool enableSoftLight = false;
 
     private struct BlingItem
     {
@@ -51,6 +51,10 @@ public class Interactable : MonoBehaviour
 
     private void Awake()
     {
+        enableHoverAndSpin = false;
+        enableBlingSparkle = false;
+        enableSoftLight = false;
+
         _basePos = transform.position;
         MeasureKeyBounds();
 
@@ -61,7 +65,8 @@ public class Interactable : MonoBehaviour
             col.size = new Vector3(0.8f * _constellationScale, 1.75f * _constellationScale, 0.4f * _constellationScale);
         }
 
-        BuildSparkleConstellation();
+        if (enableBlingSparkle)
+            BuildSparkleConstellation();
 
         _blingLight = GetComponentInChildren<Light>(true);
         if (enableSoftLight && _blingLight == null)

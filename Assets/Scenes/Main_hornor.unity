@@ -604,6 +604,32 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8554431612659282146, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: noteText
+      value: '<i>Hello ! </i>
+
+
+        You have to find the girl right now !
+
+
+        1.
+        Find a <b>Key</b>.that is  kept in the patient rooms.
+
+        2. Bring it
+        to the <b>door</b> to open and find another key.
+
+        3. Try to unlock
+        the door  to find the missing girl.
+
+        4. there the creature inside
+        the building, you have to avoid it !
+
+
+        <color=#8B1A1A><i>Let hurry
+        up to find teh missing girl</i></color>
+
+'
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1845,6 +1871,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &241855325 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3497879195791072456, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
+  m_PrefabInstance: {fileID: 1642527794}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &243237310
 GameObject:
   m_ObjectHideFlags: 0
@@ -8110,15 +8141,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4649794984606572, guid: 5c9889a07401b4949ba13e39cc59f810, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.42230815
+      value: -1.04
       objectReference: {fileID: 0}
     - target: {fileID: 4649794984606572, guid: 5c9889a07401b4949ba13e39cc59f810, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.4890382
+      value: -5.18
       objectReference: {fileID: 0}
     - target: {fileID: 4649794984606572, guid: 5c9889a07401b4949ba13e39cc59f810, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.7167728
+      value: 3.69
       objectReference: {fileID: 0}
     - target: {fileID: 4649794984606572, guid: 5c9889a07401b4949ba13e39cc59f810, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9532,14 +9563,14 @@ MonoBehaviour:
   destroyOnPickup: 1
   autoAddColliderIfMissing: 1
   pickupSound: {fileID: 0}
-  enableHoverAndSpin: 1
+  enableHoverAndSpin: 0
   hoverAmplitude: 0.05
   hoverSpeed: 2
   spinSpeed: 36
-  enableBlingSparkle: 1
+  enableBlingSparkle: 0
   sparkleIntensity: 0.55
   sparkleScaleMultiplier: 1
-  enableSoftLight: 1
+  enableSoftLight: 0
 --- !u!114 &1204416438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12510,15 +12541,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3933693781752747577, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.5454146
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: -3933693781752747577, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.4246573
+      value: -4.71
       objectReference: {fileID: 0}
     - target: {fileID: -3933693781752747577, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.6523972
+      value: 3.39
       objectReference: {fileID: 0}
     - target: {fileID: -3933693781752747577, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
       propertyPath: m_LocalRotation.w
@@ -12559,7 +12590,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3497879195791072456, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2144853010}
+    - targetCorrespondingSourceObject: {fileID: 3497879195791072456, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2144853009}
   m_SourcePrefab: {fileID: -8670829309088485133, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
 --- !u!114 &1665338642
 MonoBehaviour:
@@ -14002,7 +14039,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02d9d38b307aba849bf69d320f1e7bdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  requiredKeyID: 10
+  requiredKeyID: 1
   doorName: Storage Door
   isLocked: 1
   openSound: {fileID: 0}
@@ -14790,14 +14827,14 @@ MonoBehaviour:
   destroyOnPickup: 1
   autoAddColliderIfMissing: 1
   pickupSound: {fileID: 0}
-  enableHoverAndSpin: 1
+  enableHoverAndSpin: 0
   hoverAmplitude: 0.05
   hoverSpeed: 2
   spinSpeed: 36
-  enableBlingSparkle: 1
+  enableBlingSparkle: 0
   sparkleIntensity: 0.55
   sparkleScaleMultiplier: 1
-  enableSoftLight: 1
+  enableSoftLight: 0
 --- !u!114 &1912875384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16546,6 +16583,49 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -3933693781752747577, guid: 6e9dfd0c592684442900da70b61c6f19, type: 3}
   m_PrefabInstance: {fileID: 1642527794}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2144853009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 241855325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a539b36a04364d42b1f0a307a265131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Highlightable
+  outlineMaterial: {fileID: 2100000, guid: a49a7e6d25f240646b9388c3ab2b3372, type: 2}
+  outlineColor: {r: 1, g: 0.9, b: 0.6, a: 0.5}
+  thickness: 0.008
+  nearDistance: 1.5
+  showWhenNear: 1
+  showWhenLookedAt: 1
+--- !u!114 &2144853010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 241855325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e204cd476d6f424890699b7cfd48dbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  itemName: Key A
+  keyID: 1
+  destroyOnPickup: 1
+  autoAddColliderIfMissing: 1
+  pickupSound: {fileID: 0}
+  enableHoverAndSpin: 0
+  hoverAmplitude: 0.05
+  hoverSpeed: 2
+  spinSpeed: 36
+  enableBlingSparkle: 0
+  sparkleIntensity: 0.55
+  sparkleScaleMultiplier: 1
+  enableSoftLight: 0
 --- !u!1001 &4931831595234543932
 PrefabInstance:
   m_ObjectHideFlags: 0
