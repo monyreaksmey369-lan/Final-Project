@@ -2442,53 +2442,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 285139891}
   m_CullTransparentMesh: 1
---- !u!1 &285888621
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 285888623}
-  - component: {fileID: 285888622}
-  m_Layer: 0
-  m_Name: DoorHinge
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &285888622
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 285888621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af313fb8bfc56d24d9677ab6bd8daff4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwingDoor
-  door: {fileID: 1798072603}
-  openAngle: 90
-  degreesPerSecond: 90
---- !u!4 &285888623
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 285888621}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.018, y: 1.411, z: 1.348}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 651195183}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &296459266
 GameObject:
   m_ObjectHideFlags: 0
@@ -5503,11 +5456,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!4 &651195183 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8610833320765106148, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-  m_PrefabInstance: {fileID: 8606311150561899606}
+--- !u!114 &651195184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 651195179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af313fb8bfc56d24d9677ab6bd8daff4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwingDoor
+  openAngle: 90
+  speed: 1.2
 --- !u!114 &653624994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12665,6 +12627,69 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1291821140}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1549458797
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7867180718032977856, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_Name
+      value: Note_intro 1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.567844
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.821
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.510282
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7010574
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7010574
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.09229593
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.09229593
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981383476939814828, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8554431612659282146, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
+      propertyPath: noteText
+      value: '<i>Password: **89</i>
+
+        <i>try to find the first 2 digits</i>'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 32e22c9102cc8aa4fada39f7094a689b, type: 3}
 --- !u!1 &1550177631 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100002, guid: 30a37ce794ca1c94192e4d8721b12940, type: 3}
@@ -14540,9 +14565,9 @@ MonoBehaviour:
   onUnlocked:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 285888621}
+      - m_Target: {fileID: 651195184}
         m_TargetAssemblyTypeName: SwingDoor, Assembly-CSharp
-        m_MethodName: 
+        m_MethodName: Open
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -15163,11 +15188,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!4 &1798072603 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8610679341894899408, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-  m_PrefabInstance: {fileID: 8606311150561899606}
+--- !u!114 &1798072604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798072591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af313fb8bfc56d24d9677ab6bd8daff4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwingDoor
+  openAngle: 90
+  speed: 1.2
 --- !u!1 &1807845263
 GameObject:
   m_ObjectHideFlags: 0
@@ -16194,6 +16228,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1956466803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956466792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af313fb8bfc56d24d9677ab6bd8daff4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwingDoor
+  openAngle: 90
+  speed: 1.2
 --- !u!1001 &1957167425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18071,9 +18119,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8602318167981392520, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2008984433}
-    - targetCorrespondingSourceObject: {fileID: 8610833320765106148, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 285888623}
     - targetCorrespondingSourceObject: {fileID: 8602137480937157992, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1743929097}
@@ -18486,12 +18531,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8604425438888302582, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 651195182}
+    - targetCorrespondingSourceObject: {fileID: 8604425438888302582, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 651195184}
     - targetCorrespondingSourceObject: {fileID: 8604893265970443450, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1798072597}
+    - targetCorrespondingSourceObject: {fileID: 8604893265970443450, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1798072604}
     - targetCorrespondingSourceObject: {fileID: 8604586161086445690, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1956466798}
+    - targetCorrespondingSourceObject: {fileID: 8604586161086445690, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1956466803}
     - targetCorrespondingSourceObject: {fileID: 8604719820669195912, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1677804136}
@@ -19209,3 +19263,4 @@ SceneRoots:
   - {fileID: 1968420039}
   - {fileID: 1758773128}
   - {fileID: 1499724067}
+  - {fileID: 1549458797}
