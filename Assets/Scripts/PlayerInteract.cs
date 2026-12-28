@@ -48,7 +48,7 @@ public class PlayerInteract : MonoBehaviour
             if (codeLock != null)
                 ShowPrompt(codeLock.GetPrompt());
             else if (item != null)
-                ShowPrompt("Press E to pick up " + item.itemName);
+                ShowPrompt(item.GetPrompt());
             else if (freeDoor != null)
                 ShowPrompt(freeDoor.IsOpen() ? "Press E to close" : "Press E to open");
             else if (door != null)
@@ -64,9 +64,16 @@ public class PlayerInteract : MonoBehaviour
                 }
                 else if (item != null)
                 {
-                    keys.Add(item.keyID);
-                    UpdateKeyUI();
-                    item.gameObject.SetActive(false);
+                    if (!item.IsWinTarget)
+                    {
+                        if (!keys.Contains(item.keyID))
+                        {
+                            keys.Add(item.keyID);
+                            UpdateKeyUI();
+                        }
+                    }
+
+                    item.Interact();
                     ShowPrompt("");
                 }
                 else if (freeDoor != null)
