@@ -1,5 +1,3 @@
-# Game demo and the built game files: https://drive.google.com/drive/folders/140tUGZ9PNgsO2-XL05wUAnPy7EeRAevC?usp=sharing
-
 # The Forgotten Hospital: 1989
 
 > A first-person psychological horror game built with Unity 3D — explore an abandoned asylum, collect clues, solve puzzles, and survive the monster that patrols its halls.
@@ -223,8 +221,8 @@ This project was managed using agile practices:
 | Deliverable | Link |
 |---|---|
 | GitHub Repository | https://github.com/YOUR-USERNAME/the-forgotten-asylum-1989 |
-| Playable Build (.exe) | [Google Drive link] |
-| Demo Video | [YouTube / Drive link] |
+| Playable Build (.exe) | https://drive.google.com/drive/folders/140tUGZ9PNgsO2-XL05wUAnPy7EeRAevC?usp=sharing |
+| Demo Video | https://drive.google.com/drive/folders/140tUGZ9PNgsO2-XL05wUAnPy7EeRAevC?usp=sharing |
 | Presentation Slides  | https://canva.link/hitqv52ppqs844p |
 | Jira Board | https://vundevit705.atlassian.net/jira/software/projects/KAN/boards/2?filter=&groupBy=none&atlOrigin=eyJpIjoiYzQwNTg4NTAwY2EzNDFkMTg1ZjM3NTU0OTc1NDE1MDQiLCJwIjoiaiJ9 |
 
