@@ -44,10 +44,9 @@ Explore the asylum and **discover the truth about the missing person**:
 
 1. Explore the abandoned park and find the entrance to the asylum.
 2. Investigate 5–8 connected rooms inside the asylum.
-3. Collect clues — patient records, photographs, notes, keys, and cassette tapes.
-4. Solve simple puzzles to unlock doors and restricted areas.
-5. Avoid the monster — hide, run, or stay out of its detection range.
-6. Reach the Final Room to uncover the truth and finish the story.
+3. Collect clues —  keys.
+4. Avoid the monster — hide, run, or stay out of its detection range.
+5. Reach the Final Room to uncover the truth and finish the story.
 
 ---
 
@@ -55,7 +54,7 @@ Explore the asylum and **discover the truth about the missing person**:
 
 | Condition | Description |
 |---|---|
-| Win | Collect the required clues, unlock the path to the Final Room, and discover the truth about the missing person. The ending screen is shown. |
+| Win | Collect the required keys, unlock the path to the Final Room, and discover the truth about the missing person. The ending screen is shown. |
 | Lose | If the monster catches the player, the Game Over screen is shown. The player can restart and try again. |
 
 ---
