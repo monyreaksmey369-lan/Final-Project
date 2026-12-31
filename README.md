@@ -1,6 +1,6 @@
-# The Forgotten Hospital: 1989
+# The Forgotten Asylum: 1989
 
-> A first-person psychological horror game built with Unity 3D — explore an abandoned asylum, collect clues, solve puzzles, and survive the monster that patrols its halls.
+> A first-person horror game built with Unity 3D — explore an abandoned asylum, collect clues, solve puzzles, and survive the monster that patrols its halls.
 
 
 ![Genre](https://img.shields.io/badge/Genre-Horror%20%2F%20Survival%20%2F%20Exploration-darkred)
