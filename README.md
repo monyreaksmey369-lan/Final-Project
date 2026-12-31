@@ -208,11 +208,11 @@ This project was managed using agile practices:
 | 1 | Planning and project setup | Done |
 | 2 | Environment and level design | Done |
 | 3 | Player movement and camera | Done |
-| 4 | Interaction and clue collection | Done |
-| 5 | Monster AI development | In progress |
-| 6 | Lighting, sound, and VHS effects | In progress |
-| 7 | Testing and bug fixing | Planned |
-| 8 | Final presentation and delivery | Planned |
+| 4 | Interaction and keys collection | Done |
+| 5 | Monster AI development | Done |
+| 6 | Lighting, sound,  | Done |
+| 7 | Testing and bug fixing | Done |
+| 8 | Final presentation and delivery | Done |
 
 ---
 
